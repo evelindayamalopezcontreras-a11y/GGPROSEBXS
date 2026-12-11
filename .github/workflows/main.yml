@@ -12,6 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
@@ -41,12 +42,13 @@ jobs:
           gradle-version: '8.9'
 
       - name: Compilar APK
+        working-directory: GG_PRO_SEBXS_Android
         run: gradle --no-daemon assembleDebug
 
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
           name: GG-PRO-SEBXS-APK
-          path: app/build/outputs/apk/debug/*.apk
+          path: GG_PRO_SEBXS_Android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           
